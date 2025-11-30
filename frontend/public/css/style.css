@@ -1,0 +1,630 @@
+/* 基础样式 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #1890ff;
+    --success-color: #52c41a;
+    --warning-color: #faad14;
+    --danger-color: #ff4d4f;
+    --bg-color: #f0f2f5;
+    --card-bg: #ffffff;
+    --text-color: #333333;
+    --text-secondary: #666666;
+    --border-color: #e8e8e8;
+    --shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    overflow: hidden;
+}
+
+#app {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+/* 工具栏 */
+#toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    background: var(--card-bg);
+    box-shadow: var(--shadow);
+    z-index: 100;
+}
+
+.toolbar-left {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.toolbar-left h1 {
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.toolbar-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.status {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--danger-color);
+}
+
+.status-dot.connected {
+    background: var(--success-color);
+}
+
+/* 按钮 */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 4px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-primary {
+    background: var(--primary-color);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #40a9ff;
+}
+
+.btn-danger {
+    background: var(--danger-color);
+    color: white;
+}
+
+.btn-danger:hover {
+    background: #ff7875;
+}
+
+.select {
+    padding: 8px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    font-size: 14px;
+    background: white;
+    cursor: pointer;
+}
+
+.select.select-compact {
+    padding: 6px 10px;
+    font-size: 13px;
+    width: 140px;
+}
+
+/* 主内容区 */
+#main-content {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+}
+
+/* 地图容器 */
+#map-container {
+    flex: 1;
+    position: relative;
+}
+
+#map {
+    width: 100%;
+    height: 100%;
+}
+
+/* 地图控制 */
+#map-controls {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    z-index: 10;
+}
+
+.map-btn {
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 4px;
+    background: var(--card-bg);
+    box-shadow: var(--shadow);
+    font-size: 18px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.map-btn:hover {
+    background: #f5f5f5;
+}
+
+/* 交通图例 */
+#traffic-legend {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    padding: 12px 16px;
+    background: var(--card-bg);
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+    z-index: 10;
+}
+
+#traffic-legend h4 {
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+    font-size: 12px;
+}
+
+.legend-color {
+    width: 20px;
+    height: 4px;
+    border-radius: 2px;
+}
+
+/* 车辆信息面板 */
+#vehicle-info-panel {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 250px;
+    padding: 16px;
+    background: var(--card-bg);
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+    z-index: 10;
+}
+
+#vehicle-info-panel h4 {
+    margin-bottom: 12px;
+    font-size: 14px;
+}
+
+/* 右侧面板 */
+#right-panel {
+    width: 380px;
+    display: flex;
+    flex-direction: column;
+    background: var(--card-bg);
+    box-shadow: -2px 0 8px rgba(0, 0, 0, 0.1);
+    min-height: 0;
+}
+
+/* 对话区域 */
+#chat-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    border-bottom: 1px solid var(--border-color);
+    min-height: 0;
+}
+
+#chat-header {
+    padding: 16px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+#chat-header h3 {
+    font-size: 16px;
+    margin-bottom: 4px;
+}
+
+#chat-header .hint {
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+#chat-messages {
+    flex: 1;
+    padding: 16px;
+    overflow-y: auto;
+    min-height: 0;
+}
+
+.message {
+    margin-bottom: 16px;
+}
+
+.message-content {
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.message.system .message-content {
+    background: #f6f6f6;
+    color: var(--text-secondary);
+}
+
+.message.user .message-content {
+    background: var(--primary-color);
+    color: white;
+    margin-left: 40px;
+}
+
+.message.assistant .message-content {
+    background: #e6f7ff;
+    color: var(--text-color);
+    margin-right: 40px;
+}
+
+.message .message-time {
+    font-size: 11px;
+    color: var(--text-secondary);
+    margin-top: 4px;
+}
+
+#chat-input-container {
+    display: flex;
+    padding: 16px;
+    gap: 10px;
+    border-top: 1px solid var(--border-color);
+}
+
+#chat-input {
+    flex: 1;
+    padding: 10px 14px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+#chat-input:focus {
+    border-color: var(--primary-color);
+}
+
+/* 车辆列表 */
+#vehicle-list-container {
+    max-height: 250px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+#vehicle-list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+#vehicle-list-header h3 {
+    font-size: 14px;
+}
+
+#vehicle-count {
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+#vehicle-list {
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.vehicle-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--border-color);
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.vehicle-item:hover {
+    background: #f5f5f5;
+}
+
+.vehicle-item .vehicle-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.vehicle-item .vehicle-icon {
+    font-size: 20px;
+}
+
+.vehicle-item .vehicle-details {
+    font-size: 12px;
+}
+
+.vehicle-item .vehicle-id {
+    font-weight: 600;
+    color: var(--text-color);
+}
+
+.vehicle-item .vehicle-status {
+    color: var(--text-secondary);
+}
+
+.vehicle-item .vehicle-status.moving {
+    color: var(--primary-color);
+}
+
+.vehicle-item .vehicle-status.arrived {
+    color: var(--success-color);
+}
+
+.vehicle-item .vehicle-actions {
+    display: flex;
+    gap: 6px;
+}
+
+.vehicle-item .action-btn {
+    width: 28px;
+    height: 28px;
+    border: none;
+    border-radius: 4px;
+    background: #f0f0f0;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.3s;
+}
+
+.vehicle-item .action-btn:hover {
+    background: #e0e0e0;
+}
+
+.vehicle-item .action-btn.delete:hover {
+    background: var(--danger-color);
+    color: white;
+}
+
+/* 统计信息 */
+#stats-container {
+    padding: 16px;
+}
+
+.stat-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+}
+
+.stat-item.stat-toggle {
+    justify-content: flex-start;
+}
+
+.stat-item.stat-routing {
+    gap: 10px;
+}
+
+.toggle-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.toggle-switch input {
+    display: none;
+}
+
+.toggle-slider {
+    position: relative;
+    width: 36px;
+    height: 18px;
+    background: #d9d9d9;
+    border-radius: 12px;
+    transition: background 0.3s;
+}
+
+.toggle-slider::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    transition: transform 0.3s;
+}
+
+.toggle-switch input:checked + .toggle-slider {
+    background: var(--primary-color);
+}
+
+.toggle-switch input:checked + .toggle-slider::after {
+    transform: translateX(18px);
+}
+
+.toggle-text {
+    font-weight: 600;
+    color: var(--text-color);
+}
+
+.stat-label {
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.stat-value {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+/* 玩家标记 */
+#player-marker {
+    position: fixed;
+    pointer-events: none;
+    z-index: 1000;
+    transform: translate(-50%, -50%);
+}
+
+.player-icon {
+    font-size: 32px;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+}
+
+/* 加载遮罩 */
+#loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.9);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.loading-spinner {
+    width: 40px;
+    height: 40px;
+    border: 3px solid var(--border-color);
+    border-top-color: var(--primary-color);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.loading-text {
+    margin-top: 16px;
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+/* 隐藏 */
+.hidden {
+    display: none !important;
+}
+
+/* 车辆标记样式 */
+.vehicle-marker {
+    position: relative;
+    cursor: pointer;
+}
+
+.vehicle-marker .marker-icon {
+    font-size: 28px;
+    transition: transform 0.3s;
+}
+
+.vehicle-marker:hover .marker-icon {
+    transform: scale(1.2);
+}
+
+.vehicle-marker .marker-label {
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 2px 6px;
+    background: rgba(0, 0, 0, 0.7);
+    color: white;
+    font-size: 10px;
+    border-radius: 3px;
+    white-space: nowrap;
+}
+
+/* 路径样式 */
+.amap-path {
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* 响应式 */
+@media (max-width: 768px) {
+    #right-panel {
+        width: 100%;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        height: 50%;
+        z-index: 100;
+    }
+    
+    #map-container {
+        height: 50%;
+    }
+}
+/* API 状态提示 */
+.api-status-notice {
+    position: absolute;
+    top: 20px;
+    right: 280px;
+    padding: 8px 16px;
+    background: #fff3cd;
+    border: 1px solid #ffc107;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: #856404;
+    z-index: 10;
+    box-shadow: var(--shadow);
+}
+
+.api-status-notice.error {
+    background: #f8d7da;
+    border-color: #f5c6cb;
+    color: #721c24;
+}
+
+.api-status-notice.success {
+    background: #d4edda;
+    border-color: #c3e6cb;
+    color: #155724;
+}
+
+.notice-icon {
+    font-size: 16px;
+}

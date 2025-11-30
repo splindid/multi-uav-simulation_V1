@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>多无人车智能仿真系统</title>
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- 高德地图配置脚本（从服务器注入环境变量） -->
+    <script src="/config.js"></script>
+    <script src="js/amap-loader.js"></script>
+</head>
+<body>
+    <div id="app">
+        <!-- 顶部工具栏 -->
+        <div id="toolbar">
+            <div class="toolbar-left">
+                <h1>🚗 多无人车智能仿真系统</h1>
+                <span class="status" id="connection-status">
+                    <span class="status-dot disconnected"></span>
+                    <span>未连接</span>
+                </span>
+            </div>
+            <div class="toolbar-right">
+                <button id="btn-add-vehicle" class="btn btn-primary">
+                    <span>➕</span> 添加车辆
+                </button>
+                <button id="btn-clear-vehicles" class="btn btn-danger">
+                    <span>🗑️</span> 清空车辆
+                </button>
+                <select id="mode-select" class="select">
+                    <option value="normal">普通模式</option>
+                    <option value="adversarial">对抗模式</option>
+                </select>
+            </div>
+        </div>
+        
+        <!-- 主内容区 -->
+        <div id="main-content">
+            <!-- 地图容器 -->
+            <div id="map-container">
+                <div id="map"></div>
+                
+                <!-- 地图控制面板 -->
+                <div id="map-controls">
+                    <button id="btn-zoom-in" class="map-btn">+</button>
+                    <button id="btn-zoom-out" class="map-btn">-</button>
+                    <button id="btn-center" class="map-btn">⌖</button>
+                </div>
+                
+                <!-- 车辆信息面板 -->
+                <div id="vehicle-info-panel" class="hidden">
+                    <h4>车辆信息</h4>
+                    <div id="vehicle-info-content"></div>
+                </div>
+            </div>
+            
+            <!-- 右侧面板 -->
+            <div id="right-panel">
+                <!-- 对话区域 -->
+                <div id="chat-container">
+                    <div id="chat-header">
+                        <h3>🤖 智能助手</h3>
+                        <span class="hint">输入自然语言命令控制车辆</span>
+                    </div>
+                    <div id="chat-messages">
+                        <div class="message system">
+                            <div class="message-content">
+                                欢迎使用多无人车智能仿真系统！<br>
+                                您可以输入自然语言命令，例如：<br>
+                                • "让3辆车去天安门"<br>
+                                • "包围玩家位置"<br>
+                                • "追击目标，10秒刷新"<br>
+                                • "搜索周边500米范围"
+                            </div>
+                        </div>
+                    </div>
+                    <div id="chat-input-container">
+                        <input type="text" id="chat-input" 
+                               placeholder="输入命令..." 
+                               autocomplete="off">
+                        <button id="btn-send" class="btn btn-primary">发送</button>
+                    </div>
+                </div>
+                
+                <!-- 车辆列表 -->
+                <div id="vehicle-list-container">
+                    <div id="vehicle-list-header">
+                        <h3>🚗 车辆列表</h3>
+                        <span id="vehicle-count">0 辆</span>
+                    </div>
+                    <div id="vehicle-list"></div>
+                </div>
+                
+                <!-- 统计信息 -->
+                <div id="stats-container">
+                    <div class="stat-item">
+                        <span class="stat-label">规划周期</span>
+                        <span class="stat-value" id="stat-replan">20s</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">避碰周期</span>
+                        <span class="stat-value" id="stat-avoidance">100ms</span>
+                    </div>
+                    <div class="stat-item stat-routing">
+                        <span class="stat-label">路径偏好</span>
+                        <select id="routing-mode-select" class="select select-compact">
+                            <option value="internal">内部规划</option>
+                            <option value="gaode">真实道路</option>
+                        </select>
+                    </div>
+                    <div class="stat-item stat-toggle">
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="toggle-trails" checked>
+                            <span class="toggle-slider"></span>
+                            <span class="toggle-text">保留轨迹</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 玩家标记（对抗模式） -->
+    <div id="player-marker" class="hidden">
+        <div class="player-icon">👤</div>
+    </div>
+    
+    <!-- 加载遮罩 -->
+    <div id="loading-overlay" class="hidden">
+        <div class="loading-spinner"></div>
+        <div class="loading-text">正在连接服务器...</div>
+    </div>
+    <!-- 脚本 -->
+    <script src="js/websocket.js"></script>
+    <script src="js/map.js"></script>
+    <script src="js/vehicles.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
